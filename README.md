@@ -20,7 +20,7 @@ are working as intended. It allows making changes more convenient for authors.
 
 1. JDK 8 (x86_64).
 2. [Go][go] `1.27.3` or newer (matches `docs/_preview/go.mod`).
-3. [Node.js][nodejs] `18+`.
+3. [Node.js][nodejs] `22.22.3+`, `24.15.0+`, or `26` and newer.
 4. [Hugo Extended][hugo-quick-start] in version `v0.169.0` or higher.
 5. [Dart Sass][dart-sass] in version `1.99.0` or higher. On macOS, install it with Homebrew:
 
