@@ -103,7 +103,18 @@ To get theme updates:
    hugo mod get -u github.com/SpineEventEngine/site-commons
    ```
 
-4. Commit and push changes from `go.mod` and `go.sum` files.
+4. Get the npm packages that the theme declares:
+
+   ```shell
+   hugo mod npm pack
+   npm install
+   ```
+
+   They are written to `packages/hugoautogen`. Do not list them in `package.json`:
+   its own entries take precedence over the versions from the theme.
+
+5. Commit and push changes from `go.mod`, `go.sum`, `package.json`, `package-lock.json`,
+   and `packages/hugoautogen`.
    In the `go.sum` file, keep only the two required entries for each theme to avoid file clutter.
 
 ## Other documentation modules
@@ -154,6 +165,9 @@ removing its config.
    ```shell
    hugo mod get -u ./...
    ```
+
+   If this updates `site-commons`, also get its npm packages as described
+   in [Theme updates](#theme-updates).
 
 3. Commit and push changes from `go.mod` and `go.sum` files.
 4. Get documentation updates to the `SpineEventEngine.github.io` according to the [guide][spine-docs-update].
